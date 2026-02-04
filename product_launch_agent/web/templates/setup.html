@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Setup - Product Launch Agent{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>⚙️ Product Setup</h1>
+    <p>Enter your product information to get started</p>
+</div>
+
+<div class="card">
+    <form method="POST" action="{{ url_for('setup') }}">
+        <div class="grid grid-2">
+            <div>
+                <h3 style="margin-bottom: 20px; color: #667eea;">Basic Information</h3>
+
+                <div class="form-group">
+                    <label for="name">Product Name *</label>
+                    <input type="text" id="name" name="name" required
+                           value="{{ product.name if product else '' }}"
+                           placeholder="My Awesome App">
+                </div>
+
+                <div class="form-group">
+                    <label for="tagline">Tagline *</label>
+                    <input type="text" id="tagline" name="tagline" required
+                           value="{{ product.tagline if product else '' }}"
+                           placeholder="The best app for doing awesome things">
+                    <small>Keep it short and catchy (max 60 characters for Product Hunt)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" required
+                              placeholder="Describe what your product does and why people should use it...">{{ product.description if product else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="website_url">Website URL *</label>
+                    <input type="url" id="website_url" name="website_url" required
+                           value="{{ product.website_url if product else '' }}"
+                           placeholder="https://myapp.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="pricing_model">Pricing Model</label>
+                    <select id="pricing_model" name="pricing_model">
+                        <option value="free" {{ 'selected' if product and product.pricing_model == 'free' else '' }}>Free</option>
+                        <option value="freemium" {{ 'selected' if product and product.pricing_model == 'freemium' else '' }}>Freemium</option>
+                        <option value="paid" {{ 'selected' if product and product.pricing_model == 'paid' else '' }}>Paid</option>
+                        <option value="subscription" {{ 'selected' if product and product.pricing_model == 'subscription' else '' }}>Subscription</option>
+                        <option value="one-time" {{ 'selected' if product and product.pricing_model == 'one-time' else '' }}>One-time Purchase</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="features">Key Features</label>
+                    <input type="text" id="features" name="features"
+                           value="{{ product.features | join(', ') if product and product.features else '' }}"
+                           placeholder="Feature 1, Feature 2, Feature 3">
+                    <small>Comma-separated list of main features</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="competitors">Alternatives To</label>
+                    <input type="text" id="competitors" name="competitors"
+                           value="{{ product.competitors | join(', ') if product and product.competitors else '' }}"
+                           placeholder="Competitor 1, Competitor 2">
+                    <small>Products yours is an alternative to (useful for SaaSHub)</small>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 20px; color: #667eea;">Maker & Links</h3>
+
+                <div class="form-group">
+                    <label for="maker_name">Your Name</label>
+                    <input type="text" id="maker_name" name="maker_name"
+                           value="{{ product.maker_name if product else '' }}"
+                           placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="maker_email">Your Email</label>
+                    <input type="email" id="maker_email" name="maker_email"
+                           value="{{ product.maker_email if product else '' }}"
+                           placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="maker_twitter">Twitter Handle</label>
+                    <input type="text" id="maker_twitter" name="maker_twitter"
+                           value="{{ product.maker_twitter if product else '' }}"
+                           placeholder="@johndoe">
+                </div>
+
+                <div class="form-group">
+                    <label for="github_url">GitHub URL</label>
+                    <input type="url" id="github_url" name="github_url"
+                           value="{{ product.github_url if product else '' }}"
+                           placeholder="https://github.com/user/repo">
+                    <small>Required for DevHunt and helpful for developer tools</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="demo_url">Demo URL</label>
+                    <input type="url" id="demo_url" name="demo_url"
+                           value="{{ product.demo_url if product else '' }}"
+                           placeholder="https://demo.myapp.com">
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #667eea;">Product Type</h3>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="is_ai_product" name="is_ai_product"
+                           {{ 'checked' if product and product.is_ai_product else '' }}>
+                    <label for="is_ai_product" style="margin: 0;">This is an AI-powered product</label>
+                </div>
+                <small style="color: #666; display: block; margin-top: -10px; margin-bottom: 15px;">
+                    Enables AI-focused platforms (AI Launch, AI Tools Online)
+                </small>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="is_open_source" name="is_open_source"
+                           {{ 'checked' if product and product.is_open_source else '' }}>
+                    <label for="is_open_source" style="margin: 0;">This is open source</label>
+                </div>
+                <small style="color: #666; display: block; margin-top: -10px; margin-bottom: 15px;">
+                    Gets priority on DevHunt and developer platforms
+                </small>
+
+                <h3 style="margin: 30px 0 20px; color: #667eea;">Product Hunt</h3>
+
+                <div class="form-group">
+                    <label for="first_comment">First Comment</label>
+                    <textarea id="first_comment" name="first_comment"
+                              placeholder="Write your first comment for Product Hunt. Share your story, why you built this, and what problem it solves...">{{ product.first_comment if product else '' }}</textarea>
+                    <small>Your maker story for Product Hunt launch</small>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+            <button type="submit" class="btn btn-primary">
+                💾 Save & Create Campaign
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

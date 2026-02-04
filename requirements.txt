@@ -1,2 +1,2 @@
 # Product Launch Agent Requirements
-# No external dependencies required - uses only Python standard library
+flask>=2.3.0

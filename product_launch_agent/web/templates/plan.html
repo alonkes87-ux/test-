@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Launch Plan - Product Launch Agent{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📅 Launch Day Plan</h1>
+    <p>Follow this checklist for a successful product launch</p>
+</div>
+
+<div class="grid grid-2">
+    <div class="card" style="border-left: 4px solid #667eea;">
+        <h3 style="margin-bottom: 20px; color: #667eea;">🌙 Pre-Launch</h3>
+        <p style="color: #a0a0a0; margin-bottom: 15px;">The night before or early morning</p>
+        {% for task in plan.pre_launch %}
+            <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <input type="checkbox" style="width: 20px; height: 20px;">
+                <span>{{ task }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="border-left: 4px solid #f59e0b;">
+        <h3 style="margin-bottom: 20px; color: #f59e0b;">🌅 Launch Morning</h3>
+        <p style="color: #a0a0a0; margin-bottom: 15px;">12:01 AM PST for Product Hunt</p>
+        {% for task in plan.launch_morning %}
+            <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <input type="checkbox" style="width: 20px; height: 20px;">
+                <span>{{ task }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="border-left: 4px solid #10b981;">
+        <h3 style="margin-bottom: 20px; color: #10b981;">☀️ During Launch</h3>
+        <p style="color: #a0a0a0; margin-bottom: 15px;">Throughout the day</p>
+        {% for task in plan.during_launch %}
+            <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <input type="checkbox" style="width: 20px; height: 20px;">
+                <span>{{ task }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="border-left: 4px solid #8b5cf6;">
+        <h3 style="margin-bottom: 20px; color: #8b5cf6;">🌙 Post-Launch</h3>
+        <p style="color: #a0a0a0; margin-bottom: 15px;">After launch day</p>
+        {% for task in plan.post_launch %}
+            <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <input type="checkbox" style="width: 20px; height: 20px;">
+                <span>{{ task }}</span>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card" style="margin-top: 30px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);">
+    <h3 style="margin-bottom: 15px;">🎯 Pro Tips</h3>
+    <ul class="tips-list">
+        <li><strong>Best launch days:</strong> Tuesday, Wednesday, or Thursday for maximum visibility</li>
+        <li><strong>Timing:</strong> Launch at 12:01 AM PST on Product Hunt for full 24-hour exposure</li>
+        <li><strong>Engagement:</strong> Respond to every comment within minutes during launch day</li>
+        <li><strong>Social proof:</strong> Share upvote counts and positive feedback on social media</li>
+        <li><strong>Multiple platforms:</strong> Don't put all eggs in one basket - submit to multiple platforms</li>
+    </ul>
+</div>
+{% endblock %}

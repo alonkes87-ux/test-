@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}{{ platform.name }} - Product Launch Agent{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('index') }}" style="color: #667eea; text-decoration: none; margin-bottom: 10px; display: inline-block;">
+        ← Back to Dashboard
+    </a>
+    <h1>{{ platform.name }}</h1>
+    <p>{{ platform.notes }}</p>
+</div>
+
+<div class="grid grid-2">
+    <!-- Left Column: Status & Actions -->
+    <div>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px;">Current Status</h3>
+
+            {% if record %}
+                <div style="margin-bottom: 20px;">
+                    <span class="status status-{{ record.status.value }}">
+                        {{ record.status.value | replace('_', ' ') }}
+                    </span>
+                </div>
+
+                {% if record.submitted_at %}
+                    <p style="color: #a0a0a0; font-size: 0.9rem;">
+                        Submitted: {{ record.submitted_at.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+                {% endif %}
+
+                {% if record.listing_url %}
+                    <p style="margin-top: 10px;">
+                        <a href="{{ record.listing_url }}" target="_blank" class="btn btn-success btn-sm">
+                            View Listing ↗
+                        </a>
+                    </p>
+                {% endif %}
+            {% else %}
+                <span class="status status-not_started">Not Started</span>
+            {% endif %}
+        </div>
+
+        <!-- Action Forms based on status -->
+        {% set current_status = record.status.value if record else 'not_started' %}
+
+        {% if current_status == 'not_started' %}
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px;">Start Submission</h3>
+                <p style="color: #a0a0a0; margin-bottom: 15px;">
+                    Click below to open the submission page and mark this as in progress.
+                </p>
+                <div style="display: flex; gap: 10px;">
+                    <a href="{{ platform.submit_url }}" target="_blank" class="btn btn-primary">
+                        Open {{ platform.name }} ↗
+                    </a>
+                    <form method="POST" action="{{ url_for('start_submission', name=platform.name) }}" style="margin: 0;">
+                        <button type="submit" class="btn btn-secondary">
+                            Mark In Progress
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        {% elif current_status == 'in_progress' %}
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px;">Complete Submission</h3>
+                <form method="POST" action="{{ url_for('mark_submitted', name=platform.name) }}">
+                    <div class="form-group">
+                        <label for="submission_url">Submission URL (optional)</label>
+                        <input type="url" id="submission_url" name="submission_url"
+                               placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes (optional)</label>
+                        <input type="text" id="notes" name="notes"
+                               placeholder="Any notes about the submission">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-success">
+                            ✓ Mark as Submitted
+                        </button>
+                        <a href="{{ platform.submit_url }}" target="_blank" class="btn btn-secondary">
+                            Open {{ platform.name }} ↗
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+        {% elif current_status == 'submitted' %}
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px;">Update Status</h3>
+
+                <form method="POST" action="{{ url_for('mark_approved', name=platform.name) }}" style="margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="listing_url">Listing URL</label>
+                        <input type="url" id="listing_url" name="listing_url"
+                               placeholder="https://...">
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        🎉 Mark as Approved
+                    </button>
+                </form>
+
+                <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+                <form method="POST" action="{{ url_for('mark_rejected', name=platform.name) }}">
+                    <div class="form-group">
+                        <label for="reason">Rejection Reason</label>
+                        <input type="text" id="reason" name="reason"
+                               placeholder="Why was it rejected?">
+                    </div>
+                    <button type="submit" class="btn btn-danger">
+                        Mark as Rejected
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
+        <!-- Quick Info -->
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">Quick Links</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="{{ platform.website }}" target="_blank" class="btn btn-secondary">
+                    Visit Website ↗
+                </a>
+                <a href="{{ platform.submit_url }}" target="_blank" class="btn btn-primary">
+                    Submit Page ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Guidance -->
+    <div>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px;">📋 Requirements</h3>
+            <ul class="requirements-list">
+                {% for req in platform.requirements %}
+                    <li>{{ req }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px;">💡 Tips for Success</h3>
+            <ul class="tips-list">
+                {% for tip in platform.tips %}
+                    <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if campaign %}
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">📝 Your Product Info</h3>
+                <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; line-height: 1.6;">
+                    <strong>Name:</strong> {{ campaign.product.name }}<br>
+                    <strong>Tagline:</strong> {{ campaign.product.tagline }}<br>
+                    <strong>URL:</strong> {{ campaign.product.website_url }}<br>
+                    {% if campaign.product.maker_name %}
+                        <strong>Maker:</strong> {{ campaign.product.maker_name }}<br>
+                    {% endif %}
+                    {% if campaign.product.pricing_model %}
+                        <strong>Pricing:</strong> {{ campaign.product.pricing_model }}<br>
+                    {% endif %}
+                </div>
+                <p style="margin-top: 15px; color: #a0a0a0; font-size: 0.85rem;">
+                    Copy the info above when filling out the submission form.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

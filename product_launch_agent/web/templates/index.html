@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Product Launch Agent{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚀 Launch Dashboard</h1>
+    {% if campaign %}
+        <p>Track your submissions for <strong>{{ campaign.product.name }}</strong></p>
+    {% else %}
+        <p>Submit your product to 14 launch platforms</p>
+    {% endif %}
+</div>
+
+{% if not campaign %}
+    <div class="empty-state card">
+        <h2>No Campaign Yet</h2>
+        <p>Set up your product information to start tracking submissions across all platforms.</p>
+        <a href="{{ url_for('setup') }}" class="btn btn-primary">
+            ✨ Create Campaign
+        </a>
+    </div>
+{% else %}
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number" style="color: #667eea;">{{ stats.total }}</div>
+            <div class="label">Total Platforms</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color: #9ca3af;">{{ stats.not_started }}</div>
+            <div class="label">Not Started</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color: #fbbf24;">{{ stats.in_progress }}</div>
+            <div class="label">In Progress</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color: #60a5fa;">{{ stats.submitted }}</div>
+            <div class="label">Submitted</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color: #34d399;">{{ stats.approved }}</div>
+            <div class="label">Approved</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color: #f87171;">{{ stats.rejected }}</div>
+            <div class="label">Rejected</div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    {% set completed = stats.approved + stats.submitted %}
+    {% set progress = (completed / stats.total * 100) | int if stats.total > 0 else 0 %}
+    <div class="card" style="margin-bottom: 30px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Overall Progress</span>
+            <span>{{ progress }}%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="fill" style="width: {{ progress }}%;"></div>
+        </div>
+    </div>
+
+    <!-- Platform List -->
+    <div class="card">
+        <h2 style="margin-bottom: 20px;">All Platforms</h2>
+        <div class="platform-list">
+            {% for platform in platforms %}
+                <div class="platform-item">
+                    <div class="platform-info">
+                        <span class="priority priority-{{ platform.priority }}">
+                            {% if platform.priority == 3 %}★★★{% elif platform.priority == 2 %}★★{% else %}★{% endif %}
+                        </span>
+                        <span class="platform-name">{{ platform.name }}</span>
+                        <span class="status status-{{ platform.status }}">
+                            {{ platform.status | replace('_', ' ') }}
+                        </span>
+                    </div>
+                    <div class="platform-actions">
+                        <a href="{{ platform.submit_url }}" target="_blank" class="btn btn-secondary btn-sm">
+                            Open Site ↗
+                        </a>
+                        <a href="{{ url_for('platform_detail', name=platform.name) }}" class="btn btn-primary btn-sm">
+                            Details →
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
