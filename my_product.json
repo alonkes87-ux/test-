@@ -1,0 +1,30 @@
+{
+    "product": {
+        "name": "YOUR PRODUCT NAME",
+        "tagline": "A short catchy tagline for your product",
+        "description": "A longer description of what your product does and why people should use it. Be specific about the problem you solve.",
+        "website_url": "https://yourproduct.com",
+        "pricing": "Free"
+    },
+    "maker": {
+        "name": "Your Name",
+        "email": "your@email.com",
+        "twitter": "@yourhandle"
+    },
+    "optional": {
+        "github_url": "",
+        "demo_url": "",
+        "logo_path": "",
+        "is_ai_product": false,
+        "is_open_source": false,
+        "features": [
+            "Feature 1",
+            "Feature 2",
+            "Feature 3"
+        ],
+        "categories": [
+            "Productivity",
+            "SaaS"
+        ]
+    }
+}

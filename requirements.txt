@@ -1,2 +1,3 @@
 # Product Launch Agent Requirements
 flask>=2.3.0
+playwright>=1.40.0
