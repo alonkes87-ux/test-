@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-launch-agent"
+version = "1.0.0"
+description = "AI Agent for submitting your product to launch platforms"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Utilities",
+]
+keywords = ["product-hunt", "launch", "startup", "marketing", "automation"]
+
+[project.scripts]
+launch-agent = "product_launch_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/product-launch-agent"
+Issues = "https://github.com/yourusername/product-launch-agent/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["product_launch_agent*"]
